@@ -36,7 +36,7 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: 
+    background:
         radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.8), transparent),
         radial-gradient(1px 1px at 30% 60%, rgba(255, 255, 255, 0.6), transparent),
         radial-gradient(1.5px 1.5px at 50% 10%, rgba(255, 255, 255, 0.9), transparent),
@@ -53,6 +53,7 @@ body::before {
     from {
         transform: translateY(0);
     }
+
     to {
         transform: translateY(-200px);
     }
@@ -65,13 +66,11 @@ body::after {
     left: 0;
     width: 100%;
     height: 100%;
-    background: repeating-linear-gradient(
-        to bottom, 
-        rgba(0,0,0,0) 0px,
-        rgba(0,0,0,0) 2px,
-        rgba(0,0,0,0.15) 2px,
-        rgba(0,0,0,0.15) 4px
-    );
+    background: repeating-linear-gradient(to bottom,
+            rgba(0, 0, 0, 0) 0px,
+            rgba(0, 0, 0, 0) 2px,
+            rgba(0, 0, 0, 0.15) 2px,
+            rgba(0, 0, 0, 0.15) 4px);
     z-index: 999;
     pointer-events: none;
 }
@@ -84,7 +83,7 @@ body::after {
 }
 
 .welcome-section__greeting {
-    font-family:'Orbitron', sans-serif;
+    font-family: 'Orbitron', sans-serif;
     font-size: 2rem;
     font-weight: 400;
     margin-bottom: 0.5rem;
@@ -92,7 +91,7 @@ body::after {
 }
 
 .welcome-section__time {
-    font-family:'Orbitron', sans-serif;
+    font-family: 'Orbitron', sans-serif;
     font-size: 5rem;
     font-weight: 400;
     letter-spacing: 4px;
@@ -118,7 +117,8 @@ body::after {
     padding: 1.5rem;
     color: #11b663;
     font-size: 1rem;
-    min-height: 200px; /* временно, чтобы было видно */
+    min-height: 200px;
+    /* временно, чтобы было видно */
 }
 
 .settings-button {
@@ -137,4 +137,50 @@ body::after {
 .settings-button:hover {
     color: #fff;
     transform: rotate(45deg);
+}
+
+.widget--weather .widget-temp {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #11b663;
+}
+
+.widget--weather .weather-city {
+    font-size: 1.2rem;
+}
+
+.widget--weather .weather-icon {
+    width: 50px;
+    height: 50px;
+    vertical-align: middle;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+}
+
+.task-text {
+    flex: 1;
+    cursor: pointer;
+}
+
+.task-done .task-text {
+    text-decoration: line-through;
+    opacity: 0.5; 
+}
+
+.task-toggle, .task-delete {
+    background: none;
+    border: none;
+    color: #11b663;
+    cursor: pointer;
+    font-size: 1.2em;
+    margin-left: 0.5rem;
+}
+
+.task-delete:hover {
+    color: #ff6b6b;
 }
