@@ -189,7 +189,7 @@ body::after {
     margin-top: 0.5rem;
     border-radius: 0.5rem;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 7fr 1fr;
     gap: 0.5rem;
 }
 
@@ -238,7 +238,7 @@ body::after {
     transform: rotate(180deg);
 }
 
-@media (max-width = 768px) {
+@media (max-width: 768px) {
     .widget-section {
         grid-template-columns: 1fr;
         width: 95%;
@@ -271,4 +271,30 @@ body::after {
     .widget .weather-city {
         font-size: 1rem;
     } 
+}
+
+@media (max-width: 480px) {
+    .welcome-section__greeting {
+        font-size: 1.2rem;
+    }
+
+    .welcome-section__time {
+        font-size: 2.5rem;
+    }
+
+    .widget {
+        padding: 0.8rem;
+        min-height: 120px;
+    }
+
+    .settings-button {
+        font-size: 1.2rem;
+        top: 0.5rem;
+        right: 0.5rem;
+    }
+
+    /* Поле ввода задач — подогнать под ширину */
+    #task-input {
+        width: 70%;
+    }
 }
