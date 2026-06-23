@@ -237,3 +237,9 @@ body::after {
 .quote-refresh:hover {
     transform: rotate(180deg);
 }
+
+@media (width <= 430px), (width <= 762px) {
+    .widget-section {
+        grid-template-columns: 1fr;
+    }
+}
