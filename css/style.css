@@ -184,3 +184,56 @@ body::after {
 .task-delete:hover {
     color: #ff6b6b;
 }
+
+.task-input {
+    margin-top: 0.5rem;
+    border-radius: 0.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.task-input input {
+    background: none;
+    border: 2px solid #1d4629;
+    border-radius: 1rem;
+    color: #b0c6d8;
+    padding-left: 1rem;
+}
+
+.task-input button {
+    font-size: 1.5rem;
+    border-radius: 1rem;
+}
+
+.widget--quote {
+    display: grid;
+    justify-items: end;
+}
+
+.quote-text {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+    color: #d0eaff
+}
+
+.quote-author {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #b3e5ff
+}
+
+.quote-refresh {
+    background: none;
+    border: none;
+    color: #11b663;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: transform 0.3s;
+}
+
+.quote-refresh:hover {
+    transform: rotate(180deg);
+}

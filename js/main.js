@@ -243,3 +243,40 @@ setInterval(() => {
     upDateClock();
 }, 1000);
 getWeather();
+
+// получение цитат
+async function getRandomQuote() {
+    const apiKey = 'Pz9zahc2UbjvSOON90EDson39Al7d6KqXugqDaE0';
+    const url = `https://api.api-ninjas.com/v2/randomquotes?categories=success,wisdom`;
+    try {
+        const response = await fetch(url, {
+            headers: {
+                'X-Api-Key': apiKey}
+            });
+        const data = await response.json();
+        if (Array.isArray(data) && data.length > 0) {
+            const quote = data[0];
+            return { text: quote.quote, author: quote.author };
+        } else {
+            throw new Error('Нет цитат');
+        }
+    } catch (error) {
+        console.error('Ошибка получения цитаты:', error);
+        return { text: 'Что-то пошло не так', author: 'Неизвестный автор' };
+    }
+}
+
+// отображение цитат
+function displayQuote(quote) {
+    document.getElementById('quote-text').textContent = quote.text;
+    document.getElementById('quote-author').textContent = quote.author;
+}
+
+// запуск цитаты 
+async function loadQuote() {
+    const quote = await getRandomQuote();
+    displayQuote(quote);
+}
+
+loadQuote();
+document.getElementById('refresh-quote').addEventListener('click', loadQuote);
