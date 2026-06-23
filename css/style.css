@@ -111,6 +111,7 @@ body::after {
 
 .widget {
     background: rgba(10, 20, 40, 0.6);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(17, 221, 51, 0.2);
     border-radius: 1rem;
@@ -118,6 +119,8 @@ body::after {
     color: #11b663;
     font-size: 1rem;
     min-height: 200px;
+    word-wrap: break-word;
+    word-break: break-word;
     /* временно, чтобы было видно */
 }
 
@@ -215,7 +218,10 @@ body::after {
     font-size: 1.2rem;
     font-style: italic;
     margin-bottom: 0.5rem;
-    color: #d0eaff
+    line-height: 1.4;
+    color: #d0eaff;
+    word-wrap: break-word;
+    word-break: break-word;
 }
 
 .quote-author {
@@ -230,6 +236,7 @@ body::after {
     color: #11b663;
     font-size: 1.5rem;
     cursor: pointer;
+    display: inline-block;
     margin-top: 0.5rem;
     transition: transform 0.3s;
 }
