@@ -116,10 +116,7 @@ function deleteTask(id) {
     }
 }
 
-
 renderTasks()
-
-
 
 // Секция погоды
 // Функция для обновления времени
@@ -132,6 +129,19 @@ function upDateClock() {
     if (timeElement) {
         timeElement.textContent = timeString;
     }
+}
+
+// узнаем имя пользователя
+function getUserName () {
+    let name = localStorage.getItem('userName');
+    if(!name) {
+        name = promt('Добро пожаловать! Как вас зовут?', 'Гость');
+        if(name === null || name.trim() === '') {
+            name = 'Гость';
+        }
+        localStorage.setItem('userName', name);
+    }
+    return name;
 }
 
 // функция для обновления приветствия
@@ -152,7 +162,8 @@ function upDateGreeting() {
 
     const greetingElement = document.querySelector('.welcome-section__greeting');
     if (greetingElement) {
-        greetingElement.textContent = `${greeting}, Павел`;
+        const userName = getUserName();
+        greetingElement.textContent = `${greeting}, ${userName}`;
     }
 }
 
